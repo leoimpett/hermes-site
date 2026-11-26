@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes — Live Test Page</title>
+<style>
+  :root {
+    --bg: #0b0c10;
+    --panel: #14161d;
+    --line: #242833;
+    --text: #e8eaf0;
+    --muted: #9aa2b1;
+    --accent: #ffb547;
+    --ok: #4ade80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #1a1d27 0%, var(--bg) 60%);
+    color: var(--text);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid;
+    place-items: center;
+    padding: 32px 20px;
+  }
+  main { width: 100%; max-width: 620px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ok);
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px rgba(74,222,128,.15);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 4px rgba(74,222,128,.15); }
+    50%     { box-shadow: 0 0 0 8px rgba(74,222,128,.03); }
+  }
+  h1 { font-size: 28px; line-height: 1.2; margin: 18px 0 8px; letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  p.lede { color: var(--muted); margin: 0 0 22px; }
+  ul { list-style: none; padding: 0; margin: 0 0 22px; }
+  li {
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; gap: 16px;
+    font-size: 15px;
+  }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  li b { font-weight: 600; }
+  li span { color: var(--muted); text-align: right; }
+  footer {
+    display: flex; justify-content: space-between;
+    color: var(--muted); font-size: 13px;
+    margin-top: 20px;
+  }
+  code {
+    background: #0e1016; border: 1px solid var(--line);
+    padding: 2px 6px; border-radius: 6px; font-size: 13px;
+    color: #cfd6e4;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="badge"><span class="dot"></span> Static page live</div>
+    <h1>Hermes wrote and deployed <span>this page</span>.</h1>
+    <p class="lede">
+      Plain HTML, no build step, served by GitHub Pages straight from the
+      repository. If you can read this in a browser, the push → build → publish
+      chain works end to end.
+    </p>
+    <ul>
+      <li><b>Hosting</b><span>GitHub Pages (main, root)</span></li>
+      <li><b>Source</b><span><code>index.html</code> + <code>404.html</code></span></li>
+      <li><b>Built by</b><span>Hermes Agent</span></li>
+      <li><b>Page loaded</b><span id="when">—</span></li>
+    </ul>
+    <footer>
+      <span>Live test of the artifact loop</span>
+      <span id="countdown">redirect in 10s</span>
+    </footer>
+  </div>
+</main>
+<script>
+  document.getElementById('when').textContent =
+    new Date().toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+  // 10s, then send the visitor somewhere useful — proves JS runs, not just static text.
+  let n = 10;
+  const el = document.getElementById('countdown');
+  const tick = setInterval(() => {
+    n -= 1;
+    el.textContent = n > 0 ? `redirect in ${n}s` : 'redirecting…';
+    if (n <= 0) {
+      clearInterval(tick);
+      location.href = 'https://hermes-agent.nousresearch.com/docs/';
+    }
+  }, 1000);
+</script>
+</body>
+</html>
